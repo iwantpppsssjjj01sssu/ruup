@@ -313,3 +313,126 @@ document.addEventListener('DOMContentLoaded', () => {
         .map((d) => `${d.getMonth() + 1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`);
     el.textContent = days.join(' · ');
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 획득 배지: 위쪽 파란 판 "나의 NEW 배지"(최근 3개) + 아래 "전체 배지"(16개, 못 딴 건 자물쇠)
+    // 배지 보관함: 버튼을 누르면 따로 된 페이지(badge.html)로 이동, 그 페이지에서는 본문에 바로 그림
+    const openers = document.querySelectorAll('[data-badges-open]');
+    openers.forEach((btn) => btn.addEventListener('click', () => { window.location.href = 'badge.html'; }));
+    const pageSlot = document.querySelector('[data-badge-page]');
+    if (!pageSlot) return;
+    const I = {
+        book: '<path d="M4 6.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1V18c-2.5-1-5-1-8 1-3-2-5.5-2-8-1Z"/><path d="M12 7.5V19"/>',
+        dumbbell: '<path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"/>',
+        sun: '<circle cx="12" cy="13" r="4"/><path d="M12 4v2M5 13H3M21 13h-2M6.3 7.3l1.4 1.4M17.7 7.3l-1.4 1.4M4 18h16"/>',
+        clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+        calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/><path d="m9.5 15 2 2 3.5-3.5"/>',
+        moon: '<path d="M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5Z"/>',
+        target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+        three: '<circle cx="12" cy="12" r="8"/><path d="M10 9.2h3.2l-1.7 2.3c1.4 0 2.2.7 2.2 1.8s-.9 1.9-2.1 1.9c-.8 0-1.4-.3-1.8-.8"/>',
+        chart: '<path d="M5 19V9M10 19v-6M15 19v-9M20 19V5"/><path d="m5 7 5 3 5-3 5-3"/>',
+        retry: '<path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4v4h-4"/>',
+        lock: '<rect x="6" y="10.5" width="12" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15" r="1.2"/>'
+    };
+    const ALL = [
+        ['첫 집중 달성', 'clock', 'sky', '9월 28일'], ['1주 연속', 'calendar', 'violet', '10월 1일'],
+        ['문제집 완료', 'book', 'sky', '10월 13일'], ['저녁 루틴 달인', 'moon', 'blue', '10월 4일'],
+        ['목표 달성', 'target', 'violet', '10월 6일'], ['아침 루틴 달인', 'sun', 'orange', '10월 2일'],
+        ['작심삼일 탈출', 'three', 'green', '10월 3일'], ['습관 향상', 'chart', 'pink', '10월 10일'],
+        ['다시 도전', 'retry', 'orange', '10월 11일'], ['집중 3시간', 'lock', 'locked', ''],
+        ['운동 챔피언', 'dumbbell', 'green', '10월 8일'], ['3일 연속 실천', 'calendar', 'violet', '11월 27일'],
+        ['목표 달성왕', 'lock', 'locked', ''], ['시간지킴이', 'lock', 'locked', ''],
+        ['문제집 5권 완료', 'lock', 'locked', ''], ['집중력 5시간', 'lock', 'locked', '']
+    ];
+    const NEW = [ALL[2], ALL[10], ALL[5]];
+    // 아직 못 딴 배지: 얻는 방법 · 지금 진행도 · 도전하기 (도전 중인 배지는 이 브라우저에 저장)
+    const CHALLENGES = [
+        { name: '집중 3시간', icon: 'clock', tone: 'sky', how: '집중 시간을 모두 3시간 모으기', now: 135, goal: 180, unit: '분' },
+        { name: '목표 달성왕', icon: 'target', tone: 'violet', how: '목표 10개 끝까지 해내기', now: 7, goal: 10, unit: '개' },
+        { name: '시간지킴이', icon: 'clock', tone: 'blue', how: '루틴을 7일 연속 제시간에 끝내기', now: 4, goal: 7, unit: '일' },
+        { name: '문제집 5권 완료', icon: 'book', tone: 'green', how: '문제집 5권 끝까지 풀기', now: 2, goal: 5, unit: '권' },
+        { name: '집중력 5시간', icon: 'clock', tone: 'orange', how: '집중 시간을 모두 5시간 모으기', now: 135, goal: 300, unit: '분' }
+    ];
+    const CH_KEY = 'luup-badge-challenge';
+    const badge = ([name, icon, tone, date], big) => `
+        <li class="bd_item${tone === 'locked' ? ' is-locked' : ''}">
+            <span class="bd_tile tone_${tone}${big ? ' is-big' : ''}" aria-hidden="true">
+                <span class="bd_shine"></span>
+                <svg viewBox="0 0 24 24">${I[icon]}</svg>
+            </span>
+            <b>${name}</b>
+            ${big ? `<small>${date}</small>` : ''}
+        </li>`;
+    const got = ALL.filter((b) => b[2] !== 'locked').length;
+    const modal = document.createElement('div');
+    modal.className = 'bd_modal';
+    modal.hidden = true;
+    modal.innerHTML = `
+        <div class="bd_box" role="dialog" aria-modal="true" aria-labelledby="bd-title">
+            <button type="button" class="bd_close" data-bd-close aria-label="배지 닫기">✕</button>
+            <section class="bd_top">
+                <p class="bd_kicker">획득 배지 · ${got}/${ALL.length}</p>
+                <h2 id="bd-title">나의 <em>NEW</em> 배지</h2>
+                <ul class="bd_new">${NEW.map((b, i) => badge(b, true).replace('</li>', i === 0 ? '<span class="bd_tag">신규</span></li>' : '</li>')).join('')}</ul>
+            </section>
+            <section class="bd_all">
+                <div class="bd_all_head"><h3>전체 배지</h3><span>${got}개 획득 · ${ALL.length - got}개 남음</span></div>
+                <ul class="bd_grid">${ALL.map((b) => badge(b, false)).join('')}</ul>
+            </section>
+            <section class="bd_challenge">
+                <div class="bd_all_head"><h3>추가 배지 도전하기</h3><span>옆으로 넘겨 보세요</span></div>
+                <ul class="bd_ch_list">${CHALLENGES.map((c, i) => `
+                    <li class="bd_ch" data-ch="${i}">
+                        <span class="bd_tile tone_locked" aria-hidden="true"><span class="bd_shine"></span><svg viewBox="0 0 24 24">${I.lock}</svg></span>
+                        <b class="bd_ch_title">${c.name}</b>
+                        <small class="bd_ch_how">${c.how}</small>
+                        <div class="bd_ch_bar" role="progressbar" aria-valuemin="0" aria-valuemax="${c.goal}" aria-valuenow="${c.now}"><i style="--v:${c.now / c.goal}"></i></div>
+                        <button type="button" class="bd_ch_btn" data-ch-btn="${i}" aria-pressed="false">도전하기</button>
+                    </li>`).join('')}</ul>
+            </section>
+        </div>`;
+    // 페이지 본문에 그대로 넣음 (창 대신 페이지)
+    modal.hidden = false;
+    modal.classList.add('is-page', 'is-in');
+    pageSlot.append(modal);
+    // 도전하기 버튼: 누르면 "도전 중"으로 바뀌고 맨 위로 올라옴, 다시 누르면 취소
+    let chosen = [];
+    try { chosen = JSON.parse(localStorage.getItem(CH_KEY)) || []; } catch { chosen = []; }
+    const chList = modal.querySelector('.bd_ch_list');
+    const syncCh = () => {
+        modal.querySelectorAll('[data-ch-btn]').forEach((btn) => {
+            const on = chosen.includes(Number(btn.dataset.chBtn));
+            btn.setAttribute('aria-pressed', String(on));
+            btn.textContent = on ? '도전 중 ✓' : '도전하기';
+            btn.closest('.bd_ch').classList.toggle('is-on', on);
+        });
+        [...chList.children].sort((a, b) => Number(b.classList.contains('is-on')) - Number(a.classList.contains('is-on'))).forEach((li) => chList.append(li));
+    };
+    modal.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ch-btn]');
+        if (!btn) return;
+        const i = Number(btn.dataset.chBtn);
+        chosen = chosen.includes(i) ? chosen.filter((x) => x !== i) : [...chosen, i];
+        try { localStorage.setItem(CH_KEY, JSON.stringify(chosen)); } catch { /* 저장 불가 */ }
+        syncCh();
+    });
+    syncCh();
+    let last = null;
+    const close = () => {
+        modal.classList.remove('is-in');
+        document.documentElement.classList.remove('is-bd-open');
+        setTimeout(() => { modal.hidden = true; }, 250);
+        last?.focus();
+    };
+    const open = (btn) => {
+        last = btn;
+        modal.hidden = false;
+        document.documentElement.classList.add('is-bd-open');
+        requestAnimationFrame(() => modal.classList.add('is-in'));
+        modal.querySelector('.bd_box').scrollTop = 0;
+        modal.querySelector('[data-bd-close]').focus();
+    };
+    void open;
+    modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-bd-close]')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+});

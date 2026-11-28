@@ -664,11 +664,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---------- 진행 중 카드의 버튼들 ----------
     const helpDialog = $('[data-help-dialog]');
+    // 도움 요청 → 보호자(엄마)에게 연결되는 장면: 알림 전송 → 엄마 확인 → "곧 갈게!" 답장
+    const helpCall = document.createElement('div');
+    helpCall.className = 'help_call';
+    helpCall.hidden = true;
+    helpCall.setAttribute('role', 'status');
+    helpCall.setAttribute('aria-live', 'polite');
+    helpCall.innerHTML = `
+        <div class="hc_link">
+            <div class="hc_person"><span class="hc_face is-kid">하루</span><small>하루</small></div>
+            <div class="hc_line" aria-hidden="true"><i></i><i></i><i></i><b class="hc_hand"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M14 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L4.3 15.4a1.6 1.6 0 0 1 2.5-2L8 15"/></svg></b></div>
+            <div class="hc_person"><span class="hc_face is-mom">엄마</span><small>엄마</small></div>
+        </div>
+        <p class="hc_status" data-hc-status>엄마에게 도움 요청을 보내는 중…</p>
+        <div class="hc_chat">
+            <p class="hc_bubble is-me">받아쓰기 8번 문제가 어려워요 😓</p>
+            <p class="hc_bubble is-mom" data-hc-reply hidden>알겠어! 곧 갈게 🙂 잠깐만 기다려 줘</p>
+        </div>
+        <div class="hc_write">
+            <button type="button" class="hc_write_btn" data-hc-write>직접 입력하기</button>
+            <form class="hc_form" data-hc-form hidden>
+                <input type="text" maxlength="60" placeholder="엄마에게 보낼 말을 적어요" aria-label="엄마에게 보낼 말" required>
+                <button type="submit">보내기</button>
+            </form>
+        </div>
+        <button type="button" class="hc_done" data-help-done>도움 받았어요 · 다시 시작</button>`;
+    const helpTimers = [];
+    const showHelpCall = () => {
+        const slot = timerModal?.querySelector('.timer_modal_box') || document.body;
+        slot.append(helpCall);
+        helpCall.hidden = false;
+        helpCall.className = 'help_call is-sending';
+        const status = helpCall.querySelector('[data-hc-status]');
+        const reply = helpCall.querySelector('[data-hc-reply]');
+        status.textContent = '엄마에게 도움 요청을 보내는 중…';
+        reply.hidden = true;
+        helpCall.querySelectorAll('.hc_bubble.is-typed, .hc_bubble.is-mom:not([data-hc-reply])').forEach((el) => el.remove());
+        helpCall.querySelector('[data-hc-form]').hidden = true;
+        helpCall.querySelector('[data-hc-write]').hidden = false;
+        helpTimers.splice(0).forEach(clearTimeout);
+        helpTimers.push(setTimeout(() => { helpCall.className = 'help_call is-sent'; status.textContent = '엄마 휴대폰에 알림이 갔어요'; }, 1400));
+        helpTimers.push(setTimeout(() => { helpCall.className = 'help_call is-read'; status.textContent = '엄마가 확인했어요 ✓'; }, 2800));
+        helpTimers.push(setTimeout(() => { reply.hidden = false; status.textContent = '엄마가 오는 중이에요 · 시계는 멈춰 있어요'; }, 3800));
+    };
+    const hideHelpCall = () => {
+        helpTimers.splice(0).forEach(clearTimeout);
+        helpCall.hidden = true;
+    };
+    // 직접 입력하기: 입력칸을 펼치고, 보내면 내 말풍선이 추가되고 잠시 뒤 엄마가 답장
+    helpCall.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-hc-form]');
+        if (!form) return;
+        e.preventDefault();
+        const input = form.querySelector('input');
+        const text = input.value.trim();
+        if (!text) return;
+        const chat = helpCall.querySelector('.hc_chat');
+        const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        chat.insertAdjacentHTML('beforeend', `<p class="hc_bubble is-me is-typed">${esc(text)}</p>`);
+        input.value = '';
+        helpTimers.push(setTimeout(() => {
+            chat.insertAdjacentHTML('beforeend', '<p class="hc_bubble is-mom">응, 확인했어! 금방 갈게 🙂</p>');
+            chat.scrollTop = chat.scrollHeight;
+        }, 1400));
+        chat.scrollTop = chat.scrollHeight;
+    });
+    helpCall.addEventListener('click', (e) => {
+        const write = e.target.closest('[data-hc-write]');
+        if (write) {
+            const form = helpCall.querySelector('[data-hc-form]');
+            form.hidden = false;
+            write.hidden = true;
+            form.querySelector('input').focus();
+            return;
+        }
+        if (!e.target.closest('[data-help-done]')) return;
+        timer.help = false;
+        hideHelpCall();
+        announce('다시 시작했어요.');
+        renderTimer();
+    });
     const requestHelp = () => {
         timer.help = true;
         activeRoutine().log.helps += 1;
-        announce('도움을 요청했어요. 곧 와 주실 거예요.');
+        announce('엄마에게 도움을 요청했어요. 곧 와 주실 거예요.');
         renderTimer();
+        showHelpCall();
     };
 
     const actions = {
@@ -721,6 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (event.target.closest('[data-help-done]')) {
+            hideHelpCall();
             timer.help = false;
             announce('다시 시작했어요.');
             renderTimer();
@@ -1366,6 +1448,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 250);
     };
     const openTimer = () => {
+        // ✕ 버튼은 늘 카드 상자 안(오른쪽 위 모서리)에 두기
+        const closeBtn = timerModal.querySelector('.timer_modal_close');
+        const box = timerModal.querySelector('.timer_modal_box');
+        if (closeBtn && box && closeBtn.parentElement !== box) box.append(closeBtn);
         timerModal.querySelector('.timer_modal_slot').append(track);
         track.classList.add('is-modal');
         timerModal.hidden = false;
@@ -1402,14 +1488,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // ✕: 남은 카드 옆 닫기 → 다시 카드 5장 · 원래 안내 문장으로 (자동 타이머도 멈춤)
             const keep = arcList.querySelector('.ac_card.is-keep');
             const originalLead = leadOriginal;
-            if (keep && !keep.querySelector('.ac_close')) {
-                keep.insertAdjacentHTML('beforeend', '<button type="button" class="ac_close" aria-label="모든 루틴 다시 보기">✕</button>');
-                keep.querySelector('.ac_close').addEventListener('click', (e) => {
+            if (keep && !hero.querySelector('.ac_close')) {
+                hero.insertAdjacentHTML('beforeend', '<button type="button" class="ac_close" aria-label="모든 루틴 다시 보기">✕</button>');
+                hero.querySelector('.ac_close').addEventListener('click', (e) => {
                     e.stopPropagation();
                     stopped = true;
                     hero.classList.remove('is-focus');
                     arcList.querySelectorAll('.ac_card').forEach((c) => c.classList.remove('is-keep'));
-                    keep.querySelector('.ac_close')?.remove();
+                    hero.querySelector('.ac_close')?.remove();
                     if (lead) {
                         lead.classList.add('is-swap');
                         setTimeout(() => { lead.innerHTML = originalLead; lead.classList.remove('is-swap'); }, 300);

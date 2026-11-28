@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<!-- head:start -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>획득 배지 · 마이페이지 | LUUP</title>
+    <meta name="description" content="작은 반복이 만드는 큰 변화. LUUP은 매일의 루틴을 만들고, 체크하고, 이어가도록 돕는 습관·루틴 관리 서비스예요.">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="마이페이지 | LUUP" />
+    <meta property="og:description" content="작은 반복이 만드는 큰 변화. LUUP은 매일의 루틴을 만들고, 체크하고, 이어가도록 돕는 습관·루틴 관리 서비스예요." />
+    <meta property="og:url" content="https://iwantpppsssjjj01sssu.github.io/luup/my/my.html" />
+    <meta property="og:image" content="https://iwantpppsssjjj01sssu.github.io/luup/img/common_og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="LUUP" />
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="icon" type="image/svg+xml" href="../img/common_favicon.svg">
+    <!-- 폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <script src="../js/common.js"></script>
+<!-- head:end -->
+    <link rel="stylesheet" href="../css/studio_header.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<!-- header:start -->
+    <header class="site_header">
+        <div class="site_header_inner">
+            <a class="site_logo" href="../index.html"><img src="../img/common_logo_navy.svg" alt="LUUP 홈"></a>
+            <nav class="site_nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="../today/today.html">TODAY</a></li>
+                    <li><a href="../routine/routine.html">ROUTINE</a></li>
+                    <li><a href="../sleep/sleep_main.html">RECORD</a></li>
+                    <li><a href="../offline/offline.html">GROWTH</a></li>
+                    <li><a href="../my/my.html" aria-current="page">MY</a></li>
+                </ul>
+            </nav>
+            <div class="site_actions">
+                <a class="btn btn_small btn_line" href="../sleep/sleep_start.html">진단 시작하기</a>
+                <button type="button" class="menu_button" data-menu-open aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="mobile_menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile_menu_top">
+            <a class="site_logo" href="../index.html"><img src="../img/common_logo_blue.png" alt="LUUP 홈"></a>
+            <button type="button" class="menu_button" data-menu-close aria-label="메뉴 닫기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <nav aria-label="모바일 메뉴">
+            <a href="../today/today.html">TODAY</a>
+            <a href="../routine/routine.html">ROUTINE</a>
+            <a href="../sleep/sleep_main.html">RECORD</a>
+            <a href="../offline/offline.html">GROWTH</a>
+            <a href="../my/my.html" aria-current="page">MY</a>
+        </nav>
+        <a class="btn btn_gradient" href="../sleep/sleep_start.html">루틴 유형 진단하기</a>
+    </div>
+<!-- header:end -->
+
+    <main class="my_page bd_page">
+        <section class="my_hero bd_page_hero">
+            <a class="bd_back" href="my.html">← 마이페이지</a>
+            <h1 class="my_title">획득 배지</h1>
+            <p class="page_lead">지금까지 모은 배지를 보고, <b>새로운 배지에 도전</b>해 보세요.</p>
+        </section>
+        <div data-badge-page></div>
+    </main>
+
+<!-- footer:start -->
+    <!-- 마이페이지 전용 하단: 검은 바탕 + 왼쪽 소식 받기, 오른쪽 링크 4묶음 -->
+    <footer class="mf">
+        <div class="mf_inner">
+            <div class="mf_lead">
+                <form class="mf_news" data-mf-news novalidate>
+                    <label class="mf_news_label" for="mf-email">LUUP 소식 받아보기</label>
+                    <div class="mf_news_row">
+                        <input id="mf-email" type="email" name="email" placeholder="이메일 주소를 입력해 주세요" autocomplete="email" required>
+                        <button type="submit">구독하기</button>
+                    </div>
+                    <p class="mf_news_msg" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="mf_cols">
+                <nav class="mf_col" aria-label="하단 메뉴">
+                    <h2>MENU</h2>
+                    <ul>
+                        <li><a href="../today/today.html">Today</a></li>
+                        <li><a href="../routine/routine.html">Routine</a></li>
+                        <li><a href="../sleep/sleep_main.html">Record</a></li>
+                        <li><a href="../offline/offline.html">Growth</a></li>
+                        <li><a href="../my/my.html" aria-current="page">My</a></li>
+                    </ul>
+                </nav>
+                <div class="mf_col">
+                    <h2>START</h2>
+                    <ul>
+                        <li><a href="../sleep/sleep_start.html">루틴 유형 진단</a></li>
+                        <li><a href="../list/list.html">루틴 둘러보기</a></li>
+                        <li><a href="../story/story.html">서비스 소개</a></li>
+                    </ul>
+                </div>
+                <div class="mf_col">
+                    <h2>HELP</h2>
+                    <ul>
+                        <li><a href="../promo/promo.html#faq">자주 묻는 질문</a></li>
+                        <li><a href="../promo/promo.html">소식</a></li>
+                    </ul>
+                </div>
+                <div class="mf_col">
+                    <h2>LEGAL</h2>
+                    <ul>
+                        <li><span>이용약관</span></li>
+                        <li><span>개인정보처리방침</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <p class="mf_copy">&copy; 2026 LUUP. All rights reserved.</p>
+    </footer>
+<!-- footer:end -->
+    <script src="../js/studio_header.js"></script>
+    <script src="js/my.js"></script>
+</body>
+
+</html>

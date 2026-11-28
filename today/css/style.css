@@ -6860,3 +6860,595 @@ html.is-timer-open body {
 @keyframes ac-close-in {
   from { opacity: 0; transform: scale(0.5); }
 }
+
+/* 타이머 원: 하늘·민트 그라데이션 → 초록 네온 (은은한 빛) */
+.stage_track.is-modal .focus_ring_bar {
+  stroke: #d9ff6b !important;
+  filter: drop-shadow(0 0 6px rgba(217, 255, 107, 0.6));
+}
+
+.stage_track.is-modal .focus_state {
+  color: #d9ff6b !important;
+}
+
+/* =========================================================
+   타이머 창 · 줄인 화면(1024px 이하): 
+   1줄 = 왼쪽 타이머 원 | 오른쪽 문제 상자
+   2줄 = 일시정지 · 다시 시작 · 시간 연장 · 도움 요청 (가로 4칸, 좁으면 2칸)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .stage_track.is-modal > .stage_card.is-active .focus_grid {
+    display: grid !important;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr) !important;
+    grid-template-areas:
+      'timer steps'
+      'ctrls ctrls';
+    align-items: center;
+    gap: 18px 20px !important;
+  }
+
+  .stage_track.is-modal > .stage_card.is-active .focus_left {
+    grid-area: timer;
+    grid-row: auto !important;
+  }
+
+  .stage_track.is-modal > .stage_card.is-active .focus_right {
+    display: contents !important;
+  }
+
+  .stage_track.is-modal .focus_steps {
+    grid-area: steps;
+  }
+
+  .stage_track.is-modal .focus_controls {
+    grid-area: ctrls;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin: 0 !important;
+  }
+
+  .stage_track.is-modal .focus_help {
+    grid-column: 1 / -1;
+  }
+
+  .stage_track.is-modal .focus_timer {
+    width: min(100%, 170px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage_track.is-modal > .stage_card.is-active .focus_grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      'timer'
+      'steps'
+      'ctrls';
+  }
+
+  .stage_track.is-modal .focus_controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 문제 동그라미: ✓는 가늘게, 남은 번호(8 · 9 · 10)는 조금 작게 */
+.stage_card.is-active .focus_dots button.is-done {
+  font-size: 18px !important;
+  font-weight: 300 !important;
+}
+
+.stage_card.is-active .focus_dots button:not(.is-done) {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* 도움 요청 팝업: 화면 정가운데 (다른 규칙에 밀려 왼쪽 위로 가던 것 고정) + 타이머 창보다 위 */
+dialog.help_dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  margin: auto;
+  max-height: calc(100svh - 40px);
+  translate: none;
+  transform: none;
+}
+
+/* ✕: 카드 모서리 대신 첫 화면 오른쪽 끝(헤더 아래, 페이지 여백 끝선)으로 */
+.td_hero > .ac_close {
+  position: absolute;
+  top: calc(var(--luup-header-h) + 24px);
+  right: var(--title-x);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+/* "남은 문제 3개": 숫자 · 글자 같은 크기 */
+.stage_card.is-active .focus_steps_head .is-left,
+.stage_card.is-active .focus_steps_head .is-left b {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+/* 도움 요청 팝업 본문: 줄 간격 좁게 */
+.help_dialog p {
+  line-height: 1.45 !important;
+}
+
+/* 도움 요청 팝업 버튼 2개: 같은 길이로 가로를 꽉 채움 */
+.help_dialog_actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.help_dialog_actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* 타이머 창: 도움 요청 중에도 어두운 카드 그대로 (밝게 바뀌던 것 막음), 옛 파란 띠는 숨김 */
+.stage_track.is-modal > .stage_card.is-active.is-help {
+  background: linear-gradient(160deg, #22252c 0%, #0c0d10 100%) !important;
+  border-color: transparent !important;
+}
+
+.stage_track.is-modal > .stage_card.is-active.is-help * {
+  opacity: 1;
+}
+
+.stage_track.is-modal .focus_help {
+  display: none !important;
+}
+
+/* =========================================================
+   도움 요청 → 엄마와 연결 장면 (타이머 창 위에 덮는 판)
+   하루 ── 손 아이콘이 점선을 따라 이동 ── 엄마
+   보내는 중 → 알림 감 → 확인함(엄마 동그라미 초록) → 답장 말풍선
+   ========================================================= */
+.help_call {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(12, 13, 16, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  animation: hc-in 0.35s ease both;
+}
+
+.help_call[hidden] {
+  display: none;
+}
+
+@keyframes hc-in {
+  from { opacity: 0; }
+}
+
+.hc_link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hc_person {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.hc_person small {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hc_face {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hc_face.is-kid {
+  background: #2563eb;
+  color: #fff;
+}
+
+.hc_face.is-mom {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 0 rgba(217, 255, 107, 0.5);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.help_call.is-sent .hc_face.is-mom {
+  animation: hc-ring 1s ease-out infinite;
+}
+
+.help_call.is-read .hc_face.is-mom {
+  background: #d9ff6b;
+  color: #111318;
+  animation: none;
+}
+
+@keyframes hc-ring {
+  0% { box-shadow: 0 0 0 0 rgba(217, 255, 107, 0.55); }
+  100% { box-shadow: 0 0 0 18px rgba(217, 255, 107, 0); }
+}
+
+/* 사이 점선 + 손 아이콘이 하루 → 엄마로 */
+.hc_line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: clamp(120px, 20vw, 220px);
+  height: 40px;
+}
+
+.hc_line i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: hc-dot 1.2s ease-in-out infinite;
+}
+
+.hc_line i:nth-child(2) { animation-delay: 0.2s; }
+.hc_line i:nth-child(3) { animation-delay: 0.4s; }
+
+.help_call.is-read .hc_line i {
+  background: #d9ff6b;
+  animation: none;
+}
+
+@keyframes hc-dot {
+  50% { background: #d9ff6b; }
+}
+
+.hc_hand {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111318;
+  transform: translate(-50%, -50%);
+}
+
+.hc_hand svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.help_call.is-sending .hc_hand {
+  animation: hc-fly 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.help_call.is-sent .hc_hand,
+.help_call.is-read .hc_hand {
+  left: 100%;
+  opacity: 0;
+}
+
+@keyframes hc-fly {
+  0% { left: 0; opacity: 1; }
+  90% { left: 100%; opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.hc_status {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.help_call.is-read .hc_status {
+  color: #d9ff6b;
+}
+
+.hc_chat {
+  display: grid;
+  gap: 8px;
+  width: min(380px, 100%);
+}
+
+.hc_bubble {
+  max-width: 80%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hc_bubble.is-me {
+  justify-self: start;
+  border-bottom-left-radius: 4px;
+  background: #2563eb;
+  color: #fff;
+}
+
+.hc_bubble.is-mom {
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+  background: #fff;
+  color: #111318;
+  animation: hc-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hc_bubble[hidden] {
+  display: none;
+}
+
+@keyframes hc-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+}
+
+.hc_done {
+  margin-top: 6px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #d9ff6b;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111318;
+  cursor: pointer;
+}
+
+.hc_done:hover {
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help_call *,
+  .help_call {
+    animation: none !important;
+  }
+}
+
+/* 동그라미 안 이름과 겹치는 아래 작은 이름 숨김 */
+.hc_person small {
+  display: none;
+}
+
+/* 타이머 창 ✕: 화면 맨 위가 아니라 창(카드) 오른쪽 위 모서리에 붙게 */
+.timer_modal_box {
+  position: relative !important;
+}
+
+.timer_modal_box > .timer_modal_close {
+  position: absolute !important;
+  top: -18px !important;
+  right: -18px !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
+@media (max-width: 760px) {
+  .timer_modal_box > .timer_modal_close {
+    top: -16px !important;
+    right: -6px !important;
+  }
+}
+
+/* 타이머 창 ✕: 카드와 겹치지 않게 카드 위 바깥(오른쪽 끝선 맞춤)으로 */
+.timer_modal_box > .timer_modal_close,
+.timer_modal_box > .timer_modal_close:hover {
+  top: -56px !important;
+  right: 0 !important;
+}
+
+.timer_modal_box {
+  margin-top: 56px;
+}
+
+@media (max-width: 760px) {
+  .timer_modal_box > .timer_modal_close {
+    top: -52px !important;
+    right: 0 !important;
+  }
+}
+
+/* 타이머 창 ✕: 검정 바탕 + 흰 X (가리키면 흰 바탕 · 검정 X) */
+.timer_modal_box > .timer_modal_close {
+  background: #111318 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+.timer_modal_box > .timer_modal_close:hover {
+  background: #fff !important;
+  color: #111318 !important;
+}
+
+/* 타이머 창: 일시정지 · 버튼 누름 · 시간 끝 등 어떤 상태에서도 카드 모양 · 색은 그대로 (시간만 멈춤) */
+.stage_track.is-modal > .stage_card.is-active,
+.stage_track.is-modal > .stage_card.is-active:is(:focus-within, .is-paused, .is-help, .is-timeup) {
+  background:
+    radial-gradient(90% 70% at 100% 100%, rgba(217, 255, 107, 0.14), transparent 60%),
+    linear-gradient(160deg, #22252c 0%, #0c0d10 100%) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.stage_track.is-modal > .stage_card.is-active:is(:focus-within, .is-paused, .is-help, .is-timeup) .focus_title,
+.stage_track.is-modal > .stage_card.is-active:is(:focus-within, .is-paused, .is-help, .is-timeup) .card_no {
+  color: #fff !important;
+}
+
+.stage_track.is-modal > .stage_card.is-active:is(:focus-within, .is-paused, .is-help, .is-timeup) .card_state {
+  border: 1.5px solid #d9ff6b !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+}
+
+/* 멈춘 동안: 원만 흐리게 + 상태 글씨 "잠깐 멈춤" 흰색 */
+.stage_track.is-modal > .stage_card.is-active.is-paused .focus_ring_bar {
+  opacity: 0.45;
+  filter: none;
+}
+
+.stage_track.is-modal > .stage_card.is-active.is-paused .focus_state {
+  color: #fff !important;
+}
+
+/* 멈춤 상태 "잠깐 멈춤" 배지: 연두 네온 → 파란 네온 */
+.stage_track.is-modal > .stage_card.is-active.is-paused .card_state {
+  border-color: #4f8cff !important;
+  box-shadow: 0 0 10px rgba(79, 140, 255, 0.55), inset 0 0 6px rgba(79, 140, 255, 0.2) !important;
+}
+
+.stage_track.is-modal > .stage_card.is-active.is-paused .card_state::before {
+  background: #4f8cff !important;
+  box-shadow: 0 0 6px #4f8cff !important;
+}
+
+/* 아치 카드 · 아직 안 한 카드(다음 할 일 · 예정): 점선 없애고 회색 카드로 */
+.ac_card.is-todo .ac_btn,
+.ac_card.is-todo.is-next .ac_btn {
+  border: 0 !important;
+  background: linear-gradient(160deg, #eef0f3 0%, #dfe2e7 100%) !important;
+  color: #5b6472 !important;
+}
+
+.ac_card.is-todo.is-next .ac_btn {
+  background: linear-gradient(160deg, #e6e9ee 0%, #d3d8df 100%) !important;
+  color: #3b4250 !important;
+}
+
+.ac_card.is-todo .ac_state {
+  border-color: rgba(59, 66, 80, 0.35);
+}
+
+.ac_card.is-todo .ac_go {
+  background: #fff;
+}
+
+/* 리포트 ✕ 버튼 조금 작게 (60px → 46px), 파란 포커스 테두리는 가리킬 때만 */
+.report .report_close {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.report .report_close:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 도움 요청 장면: 예시 대화 아래 "직접 입력하기" */
+.hc_chat {
+  max-height: 34vh;
+  overflow-y: auto;
+}
+
+.hc_write {
+  width: min(380px, 100%);
+}
+
+.hc_write_btn {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.hc_write_btn:hover {
+  border-color: #d9ff6b;
+  color: #d9ff6b;
+}
+
+.hc_form {
+  display: flex;
+  gap: 8px;
+}
+
+.hc_form[hidden] {
+  display: none;
+}
+
+.hc_form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+}
+
+.hc_form input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hc_form input:focus {
+  outline: none;
+  border-color: #d9ff6b;
+}
+
+.hc_form button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #2563eb;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.hc_bubble.is-typed {
+  animation: hc-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 타이머 창 카드: 세로 길이 조금 더 길게 (위아래 여백 · 칸 사이 간격 늘림) */
+.stage_track.is-modal > .stage_card.is-active {
+  padding: 34px 32px 34px !important;
+}
+
+.stage_track.is-modal > .stage_card.is-active .focus_grid {
+  margin-top: 26px !important;
+  row-gap: 26px !important;
+}
+
+.stage_track.is-modal .focus_controls {
+  margin-top: 18px !important;
+}
+
+.stage_track.is-modal .focus_control {
+  padding: 16px 6px !important;
+}

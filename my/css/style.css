@@ -1556,3 +1556,585 @@
 .my_hero .page_lead {
   padding-left: 2.3px !important;
 }
+
+/* 알림 창: 종 버튼 왼쪽 끝에 맞춰 오른쪽으로 펼쳐짐 (화면 왼쪽 밖으로 잘리지 않게) */
+.my_noti,
+.my_bell_wrap .my_noti {
+  left: 0 !important;
+  right: auto !important;
+  width: min(320px, calc(100vw - var(--title-x, 20px) * 2)) !important;
+}
+
+@media (max-width: 760px) {
+  .my_noti,
+  .my_bell_wrap .my_noti {
+    left: auto !important;
+    right: 0 !important;
+  }
+}
+
+/* =========================================================
+   획득 배지 창: 위 파란 판(나의 NEW 배지 3개) + 아래 흰 판(전체 배지 4칸 격자)
+   배지 = 반짝이는 유리 타일 + 흰 선 아이콘, 못 딴 배지는 은색 + 자물쇠
+   ========================================================= */
+.bd_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 12, 16, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.bd_modal.is-in { opacity: 1; }
+.bd_modal[hidden] { display: none; }
+
+.bd_box {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 40px 80px -30px rgba(10, 12, 16, 0.6);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bd_modal.is-in .bd_box { transform: none; }
+
+html.is-bd-open,
+html.is-bd-open body { overflow: hidden; }
+
+.bd_close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bd_close:hover { background: #fff; color: #2563eb; }
+
+.bd_top {
+  padding: 30px 28px 30px;
+  background: linear-gradient(170deg, #4a8cff 0%, #2f6df0 100%);
+  color: #fff;
+}
+
+.bd_kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bd_top h2 {
+  margin: 6px 0 22px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.bd_top h2 em {
+  font-style: normal;
+  color: #7ff0d0;
+}
+
+.bd_new {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd_item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.bd_new .bd_item b {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.bd_new .bd_item small {
+  margin-top: -4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bd_tag {
+  padding: 2px 10px;
+  border: 1px solid #ff6b78;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e5484d;
+}
+
+/* 배지 타일 */
+.bd_tile {
+  --c1: #7ee8f5;
+  --c2: #1fb6d6;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 80% at 30% 15%, rgba(255, 255, 255, 0.7), transparent 50%),
+    linear-gradient(160deg, var(--c1) 0%, var(--c2) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.15),
+    0 10px 18px -8px color-mix(in srgb, var(--c2) 70%, #000);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bd_tile.is-big {
+  width: 104px;
+  border-radius: 32px;
+}
+
+.bd_tile svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+.bd_shine {
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+}
+
+.bd_item:hover .bd_tile { transform: translateY(-4px) rotate(-3deg); }
+.bd_item:hover .bd_shine { animation: bd-shine 0.8s ease; }
+
+@keyframes bd-shine {
+  0% { opacity: 0; transform: skewX(-20deg) translateX(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: skewX(-20deg) translateX(450%); }
+}
+
+.tone_sky { --c1: #8ff0f7; --c2: #16b3d4; }
+.tone_violet { --c1: #c6b2ff; --c2: #7b5cf0; }
+.tone_blue { --c1: #8fb6ff; --c2: #3d6ff0; }
+.tone_orange { --c1: #ffd36b; --c2: #ff7a2f; }
+.tone_green { --c1: #8ff08f; --c2: #1fae4b; }
+.tone_pink { --c1: #ffb3d1; --c2: #f0527f; }
+.tone_locked { --c1: #eef1f6; --c2: #a9b3c4; }
+
+.bd_item.is-locked b {
+  color: #9aa1ab !important;
+}
+
+/* 전체 배지 */
+.bd_all {
+  padding: 26px 28px 32px;
+}
+
+.bd_all_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.bd_all_head h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd_all_head span {
+  font-size: 13px;
+  color: #8a919c;
+}
+
+.bd_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd_grid .bd_item b {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2b3038;
+  word-break: keep-all;
+}
+
+/* 열릴 때 배지가 하나씩 톡 */
+.bd_modal.is-in .bd_item {
+  animation: bd-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.bd_modal.is-in .bd_new .bd_item:nth-child(2) { animation-delay: 0.06s; }
+.bd_modal.is-in .bd_new .bd_item:nth-child(3) { animation-delay: 0.12s; }
+.bd_modal.is-in .bd_grid .bd_item { animation-delay: 0.18s; }
+
+@keyframes bd-pop {
+  from { opacity: 0; transform: scale(0.7); }
+}
+
+@media (max-width: 480px) {
+  .bd_tile { width: 58px; border-radius: 20px; }
+  .bd_tile.is-big { width: 84px; border-radius: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd_modal, .bd_box, .bd_item, .bd_tile { transition: none; animation: none !important; }
+}
+
+/* NEW 배지: "신규" 표시가 이름 줄을 밀지 않게 타일 위에 붙임 */
+.bd_new .bd_item .bd_tag {
+  position: absolute;
+  top: -6px;
+  right: 6px;
+}
+
+/* 배지 도전하기: 못 딴 배지 · 얻는 방법 · 진행 막대 · 도전하기 버튼 */
+.bd_challenge {
+  padding: 26px 28px 6px;
+}
+
+.bd_ch_list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd_ch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #eef1f6;
+  border-radius: 18px;
+  background: #fafbfd;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.bd_ch.is-on {
+  border-color: #c7d7fa;
+  background: #f3f7ff;
+}
+
+.bd_ch .bd_tile {
+  width: 52px;
+  border-radius: 18px;
+  filter: grayscale(0.6) opacity(0.75);
+}
+
+.bd_ch.is-on .bd_tile {
+  filter: none;
+}
+
+.bd_ch_name {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 8px;
+}
+
+.bd_ch_name b {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd_ch_name small {
+  font-size: 12px;
+  color: #8a919c;
+}
+
+.bd_ch_bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e6ebf3;
+}
+
+.bd_ch_bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6f9cf5, #2563eb);
+}
+
+.bd_ch_count {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.bd_ch_count span {
+  font-weight: 500;
+  color: #8a919c;
+}
+
+.bd_ch_btn {
+  padding: 8px 14px;
+  border: 1px solid #2563eb;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bd_ch_btn:hover,
+.bd_ch_btn[aria-pressed="true"] {
+  background: #2563eb;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .bd_ch {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .bd_ch_btn {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 이번 주 리포트: 목록이 왼쪽에 쏠려 있던 것 → 카드 폭 가운데에 꽉 맞게 */
+.my_report_stats,
+.my_report_stats li {
+  max-width: none !important;
+  width: 100%;
+}
+
+.my_report_links {
+  justify-content: center;
+}
+
+/* =========================================================
+   배지 보관함 페이지 (badge.html): 창이 아니라 페이지 본문에 펼침
+   ========================================================= */
+.bd_page_hero {
+  display: block !important;
+}
+
+.bd_back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8a919c;
+  text-decoration: none;
+}
+
+.bd_back:hover {
+  color: #2563eb;
+}
+
+.bd_modal.is-page {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  padding: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: 1;
+}
+
+.bd_modal.is-page .bd_box {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  margin-top: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  box-shadow: 0 0 0 1px #e6ebf3;
+  transform: none;
+}
+
+.bd_modal.is-page .bd_close {
+  display: none;
+}
+
+.bd_modal.is-page .bd_top {
+  border-radius: 28px 28px 0 0;
+  padding: clamp(28px, 3vw, 44px);
+}
+
+.bd_modal.is-page .bd_challenge,
+.bd_modal.is-page .bd_all {
+  padding-left: clamp(24px, 3vw, 44px);
+  padding-right: clamp(24px, 3vw, 44px);
+}
+
+/* 넓은 화면: 도전하기 2칸, 전체 배지 8칸 */
+@media (min-width: 900px) {
+  .bd_modal.is-page .bd_new {
+    grid-template-columns: repeat(3, minmax(0, 200px));
+    justify-content: start;
+  }
+
+  .bd_modal.is-page .bd_ch_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bd_modal.is-page .bd_grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   추가 배지 도전하기: 전체 배지 아래, 옆으로 넘기는 회청색 카드
+   (잠긴 배지 크게 · 이름 · 흰 "도전하기" 버튼, 누르면 파랑 "도전 중 ✓")
+   ========================================================= */
+.bd_challenge {
+  padding: 8px 28px 32px;
+}
+
+.bd_modal.is-page .bd_challenge {
+  padding: 8px clamp(24px, 3vw, 44px) 40px;
+}
+
+.bd_ch_list,
+.bd_modal.is-page .bd_ch_list {
+  display: flex !important;
+  gap: 16px;
+  margin: 0 -4px;
+  padding: 4px 4px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.bd_ch {
+  flex: 0 0 clamp(200px, 22vw, 240px);
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  justify-items: center;
+  gap: 10px;
+  padding: 26px 20px 22px !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  background: #b0c2d8 !important;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: 0 18px 34px -24px rgba(40, 60, 100, 0.55);
+}
+
+.bd_ch.is-on {
+  background: linear-gradient(170deg, #8fb2ff 0%, #4f7ff0 100%) !important;
+}
+
+.bd_ch .bd_tile {
+  width: 110px !important;
+  border-radius: 34px !important;
+  filter: none !important;
+}
+
+.bd_ch_title {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd_ch.is-on .bd_ch_title,
+.bd_ch.is-on .bd_ch_how {
+  color: #fff;
+}
+
+.bd_ch_how {
+  min-height: 2.8em;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(17, 19, 24, 0.6);
+  word-break: keep-all;
+}
+
+.bd_ch .bd_ch_bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.bd_ch .bd_ch_btn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd_ch .bd_ch_btn:hover {
+  background: #111318;
+  color: #fff;
+}
+
+.bd_ch .bd_ch_btn[aria-pressed="true"] {
+  background: #111318;
+  color: #fff;
+}
+
+/* 로그아웃 확인 팝업: 화면 정가운데, 버튼 두 개 같은 길이 */
+dialog.my_dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  margin: auto;
+  transform: none;
+}
+
+.my_dialog form > div:last-child,
+.my_dialog .my_dialog_actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}

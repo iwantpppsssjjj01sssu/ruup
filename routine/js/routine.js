@@ -217,6 +217,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="rc_item_count">${count}/${total}</span>
                         <span class="rc_item_arrow">${arrowIcon}</span>
                     </button>
+                    ${state.renaming === b ? `
+                    <form class="rc_item_rename" data-rename-block="${b}">
+                        <input type="text" maxlength="20" value="${escapeHtml(block.name)}" aria-label="루틴 이름 수정" required>
+                        <button type="submit" class="rc_tool is-save">저장</button>
+                        <button type="button" class="rc_tool is-del" data-remove-block="${b}">삭제</button>
+                        <button type="button" class="rc_tool" data-rename-cancel>취소</button>
+                    </form>` : `
+                    <button type="button" class="rc_edit_btn" data-rename-start="${b}" aria-label="${escapeHtml(block.name)} 수정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>`}
                 </li>`;
         }).join('');
         $('[data-panel]').innerHTML = `
@@ -331,6 +339,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    page.addEventListener('rc:rename', (event) => {
+        const { b, name } = event.detail;
+        if (name && blocks[b]) {
+            blocks[b].name = name;
+            savePlan();
+            toast(`루틴 이름을 "${name}"(으)로 바꿨어요`);
+        }
+        state.renaming = null;
+        refresh();
+    });
+
     // ---------- 클릭 처리 ----------
     page.addEventListener('click', (event) => {
         const month = event.target.closest('[data-month]');
@@ -357,6 +376,37 @@ document.addEventListener('DOMContentLoaded', () => {
             refresh();
             page.querySelector(`[data-pick="${pick.dataset.pick}"]`)?.focus();
             showPanelOnMobile();
+            return;
+        }
+        const renameStart = event.target.closest('[data-rename-start]');
+        if (renameStart) {
+            state.renaming = Number(renameStart.dataset.renameStart);
+            renderPanel();
+            $('[data-rename-block] input')?.select();
+            return;
+        }
+        if (event.target.closest('[data-rename-cancel]')) {
+            state.renaming = null;
+            renderPanel();
+            return;
+        }
+        const removeBtn = event.target.closest('[data-remove-block]');
+        if (removeBtn) {
+            const b = Number(removeBtn.dataset.removeBlock);
+            const name = blocks[b]?.name;
+            if (name && window.confirm(`"${name}" 루틴을 이 날짜에서 삭제할까요?`)) {
+                blocks.splice(b, 1);
+                // 완료 기록 번호도 한 칸씩 당김
+                const done = doneSet();
+                const moved = [...done].filter((k) => !String(k).startsWith(`${b}-`)).map((k) => {
+                    const [bb, t] = String(k).split('-').map(Number);
+                    return bb > b ? `${bb - 1}-${t}` : `${bb}-${t}`;
+                });
+                savePlan();
+                state.renaming = null;
+                saveDone(new Set(moved));
+                toast(`"${name}" 루틴을 삭제했어요`);
+            }
             return;
         }
         const open = event.target.closest('[data-open]');
@@ -616,7 +666,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         savePlan();
         state.selected = index;
+        // 추가하면 오른쪽 할 일 창을 열어 방금 넣은 할 일(단계 화면)을 바로 보여 줌
+        state.view = 'routine';
         refresh();
+        showPanelOnMobile();
+        const newTitle = title;
+        requestAnimationFrame(() => {
+            const steps = [...document.querySelectorAll('[data-panel] .rc_step')];
+            const added = steps.reverse().find((li) => li.textContent.includes(newTitle));
+            if (added) {
+                added.classList.add('is-new');
+                added.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+        });
         toast(`${dayLabel.format(state.date)} ${blocks[index].start} ${blocks[index].name}에 "${title}"을(를) 넣었어요`);
         setSideAdd(false);
     });
@@ -715,4 +777,15 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: y, behavior: 'smooth' });
     });
     requestAnimationFrame(() => hero.classList.add('is-in'));
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 루틴 이름 수정 저장 (폼 submit은 click 처리와 따로)
+    document.addEventListener('submit', (event) => {
+        const form = event.target.closest('[data-rename-block]');
+        if (!form) return;
+        event.preventDefault();
+        form.dispatchEvent(new CustomEvent('rc:rename', { bubbles: true, detail: { b: Number(form.dataset.renameBlock), name: form.querySelector('input').value.trim() } }));
+    });
 });

@@ -8250,3 +8250,60 @@ html.is-sheet-open {
   font-weight: 600;
   color: #1d4ed8;
 }
+
+/* =========================================================
+   "하루에 끝낸 루틴" 막대: 날마다 집중도 그래프와 같은 느낌
+   - 막대 뒤 연한 트랙(위까지), 둥근 막대, 연파랑→파랑 그라데이션
+   - 오늘 막대는 진한 파랑 (반짝이 · 빛 번짐 없앰), 평균 표시는 검정 알약
+   ========================================================= */
+.rd_glow_card {
+  background: #fff;
+}
+
+.rd_glow_bar {
+  max-width: 64px;
+  border-radius: 14px;
+  background: #eef2fb;
+}
+
+.rd_glow_bar::before,
+.rd_glow_bars li.is-best .rd_glow_bar::before {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #a9c4ff 0%, #6b93ec 100%) !important;
+  box-shadow: none !important;
+}
+
+.rd_glow_bars li.is-hl .rd_glow_bar::before {
+  background: linear-gradient(180deg, #5b8def 0%, #2347d6 100%) !important;
+  box-shadow: none !important;
+}
+
+.rd_glow_tag {
+  display: none;
+}
+
+.rd_glow_bars b {
+  color: #111318;
+}
+
+.rd_glow_bars li.is-hl b,
+.rd_glow_bars li.is-hl small {
+  color: #2563eb;
+}
+
+.rd_glow_avg {
+  border-top: 2px dashed rgba(17, 19, 24, 0.3);
+}
+
+.rd_glow_avg em {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #111318;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rd_glow_avg em b {
+  color: #fff;
+}

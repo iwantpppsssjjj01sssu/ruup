@@ -6188,3 +6188,131 @@ html.is-col-open .site_header {
   width: 15px !important;
   height: 15px !important;
 }
+
+/* 상세 카드 작은 제목(연속 실천 기록 · 주별 실천율 추이 …): 흰색 */
+.gc_detail .gc_page .gr_label {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* 상세 카드 안 연한 회색 글씨(캡션 · 범례 · 기간 · 작은 설명 등) 모두 흰색 */
+.gc_detail .gc_page .rp_cap,
+.gc_detail .gc_page .gr_legend,
+.gc_detail .gc_page .gr_legend *,
+.gc_detail .gc_page .gr_tabs_note,
+.gc_detail .gc_page .gr_list_note,
+.gc_detail .gc_page .gr_cal_days,
+.gc_detail .gc_page .gr_cal_days *,
+.gc_detail .gc_page .gr_chart_x text,
+.gc_detail .gc_page .gr_meta dt,
+.gc_detail .gc_page small,
+.gc_detail .gc_page .gr_cats span,
+.gc_detail .gd_kicker,
+.gc_detail .gd_note,
+.gc_detail .gd_compare span,
+.gc_detail_lead {
+  color: #fff !important;
+  fill: #fff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* "새 루틴 만들기" 버튼: 둥근 알약 → 반듯한 직사각형 막대 (카드 폭 안에 꼭 맞게, 기울지 않게) */
+.gr_end_top .gr_biglink {
+  width: 100% !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+.gr_end_top .gr_biglink::before {
+  border-radius: 0 !important;
+}
+
+.gr_report .gr_end.gr_end_top:hover,
+.gr_report .gr_end.gr_end_top:focus-within {
+  transform: translateY(-6px) !important;
+}
+
+/* 상세 카드 소제목(주별 실천율 추이 · 연속 실천 기록 …) 크게 */
+.gc_detail .gc_page .gr_label {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+
+/* "새 루틴 만들기" 동그라미 화살표: 항상 오른쪽(→), 가리켜도 돌지 않음 */
+.gr_end_top .gr_biglink i,
+.gr_end_top:hover .gr_biglink i,
+.gr_end_top:focus-within .gr_biglink i,
+.gr_end_top .gr_biglink:hover i,
+.gr_end_top .gr_biglink:focus-visible i {
+  rotate: none !important;
+}
+
+.gr_end_top:hover .gr_biglink i,
+.gr_end_top:focus-within .gr_biglink i {
+  transform: translateX(var(--slide, 0px)) !important;
+}
+
+.gr_end_top .gr_biglink:not(:hover) i {
+  transform: none;
+}
+
+/* 상세 카드 안 흰 글씨 → 진한 회색 (반투명 카드 위에서 잘 읽히게) */
+.gc_detail .gc_page .gr_label,
+.gc_detail .gc_page .rp_cap,
+.gc_detail .gc_page .gr_legend,
+.gc_detail .gc_page .gr_legend *,
+.gc_detail .gc_page .gr_tabs_note,
+.gc_detail .gc_page .gr_list_note,
+.gc_detail .gc_page .gr_cal_days,
+.gc_detail .gc_page .gr_cal_days *,
+.gc_detail .gc_page .gr_chart_x text,
+.gc_detail .gc_page .gr_meta dt,
+.gc_detail .gc_page small,
+.gc_detail .gc_page .gr_cats span,
+.gc_detail .gd_kicker,
+.gc_detail .gd_note,
+.gc_detail .gd_compare span,
+.gc_detail_lead {
+  color: #3b4250 !important;
+  fill: #3b4250 !important;
+  text-shadow: none !important;
+}
+
+/* 종합 소견 알림 버튼: 도움 요청 팝업 버튼과 같은 모양 (파란 테두리 · 파란 채움, 같은 길이) */
+.op_alert_actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.op_stay,
+.op_go {
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.op_stay {
+  border: 2px solid #3874cb;
+  background: #fff;
+  color: #3874cb;
+}
+
+.op_stay:hover {
+  background: #f3f7ff;
+}
+
+.op_go {
+  border: 2px solid #3874cb;
+  background: #3874cb;
+  color: #fff;
+}
+
+.op_go:hover {
+  background: #2c63b5;
+  border-color: #2c63b5;
+}
