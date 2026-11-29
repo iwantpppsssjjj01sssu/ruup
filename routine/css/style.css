@@ -3994,3 +3994,56 @@
   color: #fff;
   transform: scale(1.06);
 }
+
+/* 연필 수정 버튼 조금 작게 (40px → 32px) */
+.rc_edit_btn {
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 0 2px #fff, 0 6px 14px -6px rgba(37, 99, 235, 0.55);
+}
+
+.rc_edit_btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 연필 버튼: 가운데보다 조금 위(루틴 이름 줄 높이)로 */
+.rc_edit_btn {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+
+/* 연필 버튼: 카드(회색 도형) 오른쪽 위 모서리에 붙임 */
+.rc .rc_list > li {
+  position: relative;
+}
+
+.rc_edit_btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  margin: 0;
+  z-index: 2;
+}
+
+/* 마지막 카드와 '+ 할 일 추가하기' 사이 간격 넓힘 */
+.rc .rc_add {
+  margin-top: 28px;
+}
+
+/* 오른쪽 할 일 창: 가로 스크롤 없앰 (연필 버튼이 창 끝에 닿지 않게 살짝 안쪽으로) */
+.rc .rc_panel {
+  overflow-x: hidden;
+}
+
+.rc_edit_btn {
+  top: -8px;
+  right: -4px;
+}
+
+/* 빗금 칸(지난 날 · 빈 날): 조금 더 회색으로 */
+.rc .rc_blank {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 8px, rgba(17, 19, 24, 0.07) 8px 9px),
+    #f1f2f4 !important;
+}

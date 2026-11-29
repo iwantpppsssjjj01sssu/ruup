@@ -7452,3 +7452,17 @@ dialog.help_dialog[open] {
 .stage_track.is-modal .focus_control {
   padding: 16px 6px !important;
 }
+
+/* "이번 주에는 눈에 띄는 문제가 없어요": 청록색 바탕 + 흰 글씨 */
+.rp_body .issue_empty,
+.issue_empty {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 24px -14px rgba(13, 148, 136, 0.6);
+}
+
+/* 최근 7일 기록: 제시간에 끝낸 날(초록 ✓) 칸은 흰 바탕 */
+.week_row li.tone_good {
+  background: #fff !important;
+  box-shadow: 0 0 0 1px #e6ebf3;
+}

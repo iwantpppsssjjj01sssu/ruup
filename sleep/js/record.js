@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return {
                 title: '기타메모',
                 lead: `이번 주에 남긴 메모는 <b>${memos.length}개</b>예요.`,
-                body: `${stats([['남긴 메모', `${memos.length}개`, '7일 중'], ['메모한 날', `${memos.length}일`, `${7 - memos.length}일은 쉬었어요`], ['가장 최근', memos[0] ? memos[0].label : '-', memos[0] ? memos[0].date : '']])}
+                body: `${stats([['남긴 메모', `${memos.length}개`, '7일 중'], ['메모한 날', `${memos.length}일`, `${7 - memos.length}일은 쉬었어요`], ['가장 최근', memos[0] ? `${memos[0].label}요일` : '-', memos[0] ? memos[0].date : '']])}
                     ${tags.length ? `${sub('메모에 자주 나온 이야기')}<ul class="rd_tags">${tags.map((t, i) => {
                         const [, keys, hits] = tagHits[i];
                         const mark = (text) => keys.reduce((out, k) => out.replace(k, `<mark>${k}</mark>`), text);
