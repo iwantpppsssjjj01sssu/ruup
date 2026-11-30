@@ -7466,3 +7466,13 @@ dialog.help_dialog[open] {
   background: #fff !important;
   box-shadow: 0 0 0 1px #e6ebf3;
 }
+
+/* 요약 숫자 "4/6일": 조금 작게 · 덜 굵게 */
+.rp_summary .hero_score b {
+  font-size: clamp(36px, 3.2vw, 48px);
+  font-weight: 600;
+}
+
+.rp_summary .hero_score small {
+  font-weight: 600;
+}

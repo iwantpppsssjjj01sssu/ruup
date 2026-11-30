@@ -4047,3 +4047,30 @@
     repeating-linear-gradient(135deg, transparent 0 8px, rgba(17, 19, 24, 0.07) 8px 9px),
     #f1f2f4 !important;
 }
+
+/* 연필 버튼: 눈에 덜 띄게 (흰 바탕 · 연한 회색 테두리 · 회색 아이콘) */
+.rc_edit_btn {
+  background: #fff;
+  color: #9aa1ab;
+  box-shadow: 0 0 0 1px #e3e6eb, 0 4px 10px -6px rgba(17, 19, 24, 0.18);
+}
+
+.rc_edit_btn:hover,
+.rc_edit_btn:focus-visible {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+/* 루틴 카드 hover: 배경색 대신 테두리 선만 보이게 */
+.rc .rc_item:hover,
+.rc .rc_list > li > .rc_item:hover {
+  background: #f6f7f9 !important;
+  outline: 1.5px solid #c9d0da;
+  outline-offset: -1.5px;
+}
+
+/* 단계 화면 아래 두 버튼(+ 단계 추가하기 · 다음 할 일): 알약 모양으로 둥글게 */
+.rc .rc_panel .rc_add,
+.rc .rc_panel .rc_next {
+  border-radius: 999px !important;
+}

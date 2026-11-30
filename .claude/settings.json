@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(awk -F: '$1>3520')"
+      "Bash(awk -F: '$1>3520')",
+      "Bash(grep -rn \"/\\\\${[^}]*}일\\\\|}일</\" today/js/today.js)"
     ]
   }
 }
