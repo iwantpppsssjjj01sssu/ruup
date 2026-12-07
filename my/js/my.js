@@ -379,8 +379,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="bd_all_head"><h3>전체 배지</h3><span>${got}개 획득 · ${ALL.length - got}개 남음</span></div>
                 <ul class="bd_grid">${ALL.map((b) => badge(b, false)).join('')}</ul>
             </section>
-            <section class="bd_challenge">
-                <div class="bd_all_head"><h3>추가 배지 도전하기</h3><span>옆으로 넘겨 보세요</span></div>
+            <section class="bd_challenge is-folded">
+                <div class="bd_all_head"><h3>추가 배지 도전하기</h3><button type="button" class="bd_ch_fold" data-ch-fold aria-expanded="false">펼치기 <i aria-hidden="true"></i></button></div>
                 <ul class="bd_ch_list">${CHALLENGES.map((c, i) => `
                     <li class="bd_ch" data-ch="${i}">
                         <span class="bd_tile tone_locked" aria-hidden="true"><span class="bd_shine"></span><svg viewBox="0 0 24 24">${I.lock}</svg></span>
@@ -409,6 +409,15 @@ document.addEventListener('DOMContentLoaded', () => {
         [...chList.children].sort((a, b) => Number(b.classList.contains('is-on')) - Number(a.classList.contains('is-on'))).forEach((li) => chList.append(li));
     };
     modal.addEventListener('click', (e) => {
+        // 접기 · 펼치기: 처음엔 4개만, 누르면 전체
+        const fold = e.target.closest('[data-ch-fold]');
+        if (fold) {
+            const sec = fold.closest('.bd_challenge');
+            const folded = sec.classList.toggle('is-folded');
+            fold.setAttribute('aria-expanded', String(!folded));
+            fold.firstChild.textContent = folded ? '펼치기 ' : '접기 ';
+            return;
+        }
         const btn = e.target.closest('[data-ch-btn]');
         if (!btn) return;
         const i = Number(btn.dataset.chBtn);

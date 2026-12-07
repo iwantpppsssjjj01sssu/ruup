@@ -2138,3 +2138,74 @@ dialog.my_dialog[open] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+
+/* 추가 배지 도전하기: 옆으로 넘기기 대신 접기 · 펼치기 (접힌 상태는 4개만) */
+.bd_ch_list,
+.bd_modal.is-page .bd_ch_list {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 4px 0 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.bd_ch {
+  flex: none;
+  min-width: 0;
+}
+
+.bd_challenge.is-folded .bd_ch:nth-child(n + 5) {
+  display: none !important;
+}
+
+.bd_challenge:not(.is-folded) .bd_ch:nth-child(n + 5) {
+  animation: bdChIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bdChIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.bd_ch_fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #dfe3e8;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bd_ch_fold:hover {
+  border-color: #111318;
+  background: #f6f7f9;
+}
+
+.bd_ch_fold i {
+  width: 8px;
+  height: 8px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.bd_ch_fold[aria-expanded="true"] i {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+@media (max-width: 900px) {
+  .bd_ch_list,
+  .bd_modal.is-page .bd_ch_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

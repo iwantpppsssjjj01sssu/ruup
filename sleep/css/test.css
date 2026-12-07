@@ -8307,3 +8307,77 @@ html.is-sheet-open {
 .rd_glow_avg em b {
   color: #fff;
 }
+
+/* 오른쪽 자세히 보기 창: 스크롤 없이 한 화면에 다 들어가게 (줄 7개가 남은 높이를 나눠 씀) */
+.rd_sheet_panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 32px 32px 28px;
+}
+
+.rd_sheet_panel h2 {
+  margin: 6px 0 2px;
+  font-size: 24px;
+}
+
+.rs_big {
+  font-size: 40px;
+}
+
+.rs_note {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.rs_sub {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+
+.rs_list {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+
+.rs_list li {
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  min-height: 0;
+}
+
+.rs_day b {
+  font-size: 14px;
+}
+
+.rs_day small {
+  font-size: 11px;
+}
+
+.rs_main p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  min-width: 0;
+}
+
+.rs_main p b {
+  flex: none;
+  font-size: 14px;
+}
+
+.rs_main p span {
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rs_main i {
+  height: 5px;
+}

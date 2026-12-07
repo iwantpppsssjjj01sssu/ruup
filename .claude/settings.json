@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(awk -F: '$1>3520')",
-      "Bash(grep -rn \"/\\\\${[^}]*}일\\\\|}일</\" today/js/today.js)"
+      "Bash(grep -rn \"/\\\\${[^}]*}일\\\\|}일</\" today/js/today.js)",
+      "Bash(grep -v '^$')",
+      "Bash(awk -F: '$1>8200')",
+      "Bash(awk -F: '$1>2070')"
     ]
   }
 }

@@ -6335,3 +6335,27 @@ html.is-col-open .site_header {
 .op_stay { border-color: #1d5bff; color: #1d5bff; }
 .op_go { border-color: #1d5bff; background: #1d5bff; }
 .op_go:hover { border-color: #0a47e8; background: #0a47e8; }
+
+/* 접힌 기둥도 처음부터 사진이 보이게 (흰 칸 X) · 가리키면 사진이 살짝 커짐 */
+.gc_col .gc_pic {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+.gc_col:not(.is-open) .gc_pic img {
+  transform: scale(1.04);
+}
+
+.gc_col:not(.is-open):hover .gc_pic img {
+  transform: scale(1);
+}
+
+/* 기둥 hover: 사진이 살짝 확대 (기본은 원래 크기) */
+.gc_col:not(.is-open) .gc_pic img {
+  transform: scale(1) !important;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.gc_col:not(.is-open):hover .gc_pic img,
+.gc_col:not(.is-open) .gc_btn:focus-visible .gc_pic img {
+  transform: scale(1.1) !important;
+}
